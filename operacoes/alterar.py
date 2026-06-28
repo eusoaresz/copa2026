@@ -1,8 +1,34 @@
 from rich import print
+from rich.console import Console
+from rich.table import Table
 
-from db import buscar_aposta_por_id, atualizar_aposta
+from db import buscar_aposta_por_id, atualizar_aposta, listar_apostas
 
 def alterar():
+    print("\n[bold yellow]Seleções por ID[/bold yellow]")
+
+    dados = listar_apostas()
+
+    if dados:
+        tabela = Table(title="Demonstrativo das Seleções Cadastradas")
+        tabela.add_column("ID")
+        tabela.add_column("Nome")
+        tabela.add_column("Seleção")
+        tabela.add_column("Valor")
+
+        for item in dados:
+            tabela.add_row(
+                str(item["id"]),
+                item["nome"],
+                item["selecao"],
+                f'R$ {item["valor"]:.2f}'
+            )
+
+        console = Console()
+        console.print(tabela)
+    else:
+        print("[yellow]Nenhuma aposta cadastrada para exibir.[/yellow]")
+        return
     id = input("ID da seleção: ")
 
     aposta = buscar_aposta_por_id(id)
