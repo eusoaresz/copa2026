@@ -28,7 +28,7 @@ def alterar():
         console.print(tabela)
     else:
         print("[yellow]Nenhuma aposta cadastrada para exibir.[/yellow]")
-    
+        return
     id = input("ID da seleção: ")
 
     aposta = buscar_aposta_por_id(id)
